@@ -53,6 +53,7 @@ app/
 - `StockRepository` interface ở tầng Domain.
 - `AdjustStockUseCase` xử lý tăng/giảm tồn kho.
 - `InMemoryStockRepository` ở tầng Infrastructure.
+- `App\Providers\AppServiceProvider` bind các interface repository sang implementation in-memory để DI resolve được trong controller/use-case.
 
 ## Cách khởi tạo Laravel đầy đủ
 

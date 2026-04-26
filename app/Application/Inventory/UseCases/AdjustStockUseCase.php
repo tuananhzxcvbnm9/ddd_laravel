@@ -21,12 +21,10 @@ final readonly class AdjustStockUseCase
         $stock = $this->stockRepository->findBySku($sku);
 
         if ($stock === null) {
-            $initialQuantity = max(0, $input->delta);
-            $stock = new StockItem($sku, $initialQuantity);
-        } else {
-            $stock->adjust($input->delta);
+            $stock = new StockItem($sku, 0);
         }
 
+        $stock->adjust($input->delta);
         $this->stockRepository->save($stock);
     }
 }
